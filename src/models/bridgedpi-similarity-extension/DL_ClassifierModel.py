@@ -164,7 +164,8 @@ class BaseClassifier:
     def calculate_loss(self, X, Y):
         out = self.calculate_y_logit(X, 'predict')
         Y_logit = out['y_logit']
-
+        # --- START
+        # Added code for implementing neighbhorhood regularization terms into existing loss objective.
         pred = torch.sigmoid(Y_logit).view(-1)
         batch_drugs = X['cid'] - 1
         batch_targets = X['pid'] - 1 # Convert indexing to zero-based
@@ -175,11 +176,11 @@ class BaseClassifier:
 
         drug_reg = (pred_diff.pow(2) * D_batch).mean()
         target_reg = (pred_diff.pow(2) * T_batch).mean()
-
         addLoss = 0.0
         if 'loss' in out: addLoss += out['loss']
 
-        return self.criterion(Y_logit, Y) + addLoss + self.L1*drug_reg + self.L2*target_reg
+        return self.criterion(Y_logit, Y) + addLoss + self.L1*drug_reg + self.L2*target_reg 
+        # --- END 
 
     def calculate_indicator_by_iterator(self, dataStream, classNum, report):
         metrictor = Metrictor(classNum)
@@ -349,6 +350,8 @@ class DTI_Bridge(BaseClassifier):
         self.useFeatures = useFeatures
         self.maskDTI = maskDTI
 
+        # --- START
+        # Addition of drug/target similarity matrices
         drug_sims = pd.read_csv("PATH TO DRUG SIMILARITY",sep=' ', header=None)
         drug_sims.columns = ['D1','D2','S']
         drug_matrix = drug_sims.pivot(index='D1',columns='D2',values='S')
@@ -360,9 +363,11 @@ class DTI_Bridge(BaseClassifier):
         target_matrix = target_sims.pivot(index='T1',columns='T2',values='S')
         self.target_matrix = torch.tensor(target_matrix.values, dtype=torch.float32, device=self.device)
 
+        # Addition of tunable hyperparameters for added regularization terms
         self.L1 = L1
         self.L2 = L2
-
+        # --- END
+    
     def calculate_y_logit(self, X, mode='train'):
         Xam = (self.cFcLinear(X['aminoCtr']).unsqueeze(1) if self.useFeatures['kmers'] else 0) + \
               (self.pFcLinear(self.pCNN(self.amEmbedding(X['aminoSeq']))).unsqueeze(1) if self.useFeatures['pSeq'] else 0) # => batchSize × 1 × outSize
