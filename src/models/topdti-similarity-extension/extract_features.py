@@ -7,7 +7,7 @@ from gtda.homology import CubicalPersistence
 from gtda.diagrams import BettiCurve, PersistenceLandscape
 from tqdm import tqdm
 '''
-base_dir = Path('/home/bockdaa/drugbank_files/data')
+base_dir = Path("PATH TO DATA DIRECTORY")
 folder_path = base_dir / "mol_images"
 
 cubical_persistence = CubicalPersistence(n_jobs=-1)
@@ -74,7 +74,7 @@ np.save(os.path.join(outdir, 'mol_names.npy'), drug_names)
 print("Saved embeddings and drug names successfully.")
 '''
 
-base_dir = Path('/home/bockdaa/drugbank_files/data')
+base_dir = Path("PATH TO DATA DIRECTORY")
 folder_path = base_dir / "esm_contacts"
 
 
