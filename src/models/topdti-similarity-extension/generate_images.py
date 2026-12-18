@@ -11,9 +11,9 @@ import torch.nn.functional as F
 import matplotlib.pyplot as plt
 import esm
 
-base = Path('/home/bockdaa/drugbank_files')
+base = Path('PATH TO DATASET')
 
-drugs = pd.read_csv(base / "drugbank_smiles_complete.csv")
+drugs = pd.read_csv(base / "DATASET_smiles_complete.csv")
 drugs['drug_idx'] = drugs.index + 1
 
 output_folder = base / "data" / "mol_images"
@@ -35,7 +35,7 @@ for i, row in drugs.iterrows():
 
 print(f"Molecule images have been saved.")
 
-proteins = pd.read_csv(base / 'Full_Drugbank.csv')
+proteins = pd.read_csv(base / 'Full_DATASET.csv')
 proteins['prot_idx'] = proteins.index+1
 
 output_folder = base / "data" / "esm_contacts"
