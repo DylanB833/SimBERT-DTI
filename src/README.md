@@ -1,8 +1,8 @@
 # README
 # Directories
-* Model
-  * Contains the source code taken from [ProteinBERT](https://github.com/nadavbra/protein_bert/tree/master) and its corresponding pretraining/finetuning pipelines.
-  *Contains a README documenting any significant changes made to the finetuning pipeline
-* Cold Start Settings
-  * Contains samples of code used to process, finetune, and evaluate the model for each of the three cold start settings.
-  * Contains a README explaining the three settings.
+* Models
+  * Contains the source code derived from [ProteinBERT](https://github.com/nadavbra/protein_bert)
+  * Contains the source code derived from [BridgeDPI](https://github.com/enai4bio/BridgeDPI)
+  * Contains the source code derived from [TopDTI](https://github.com/bozdaglab/Top_DTI)
+* Scripts
+  * Contains any scripts utilized for hyperparameter optimization and cross-validation
