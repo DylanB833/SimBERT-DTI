@@ -43,28 +43,28 @@ class ProteinEmbeddingsExtractor:
         np.save(output_dir / f"{dataset_name}_target_sequences.npy", sequences)
         np.save(output_dir / f"{dataset_name}_sequence_embeddings.npy", embeddings_array)
 
-base_dir = Path('/home/bockdaa/drugbank_files')
+base_dir = Path("PATH TO DATASET")
 
 protein_extractor = ProteinEmbeddingsExtractor()
 
-protein_dataset = base_dir / "Full_Drugbank.csv"
+protein_dataset = base_dir / "DATASET NAME"
 data = pd.read_csv(protein_dataset)
 
 out_dir = base_dir / 'data' / 'target_embeddings'
 out_dir.mkdir(parents=True, exist_ok=True)
 
-protein_extractor.process_and_save(data, out_dir, dataset_name='Drugbank')
-seq_names = np.load(base_dir / 'data' / 'target_embeddings' / 'Drugbank_target_sequences.npy', allow_pickle=True)
-embeds = np.load(base_dir / 'data' / 'target_embeddings' / 'Drugbank_sequence_embeddings.npy', allow_pickle=True)
+protein_extractor.process_and_save(data, out_dir, dataset_name='DATASET)
+seq_names = np.load(base_dir / 'data' / 'target_embeddings' / 'DATASET_target_sequences.npy', allow_pickle=True)
+embeds = np.load(base_dir / 'data' / 'target_embeddings' / 'DATASET_sequence_embeddings.npy', allow_pickle=True)
 df = pd.DataFrame({'sequences': seq_names, 'protein_llm_embeddings': embeds.tolist()}, index=pd.RangeIndex(1, len(data)+1))
 df.head()
-df.to_csv("/home/bockdaa/drugbank_files/data/target_embeddings/Drugbank_target_embeddings.csv",index=True)
+df.to_csv("PATH TO DATASET/data/target_embeddings/DATASET_target_embeddings.csv",index=True)
 
 '''
 
 import os
 from pathlib import Path
-os.chdir("/home/bockdaa/data/DTIModels/Top_DTI/model/molformer")
+os.chdir("PATH TO MOLFORMER")
 
 
 from argparse import Namespace
@@ -144,7 +144,7 @@ class MoleculeEmbeddingsExtractor:
 		np.save(output_dir / f"{dataset_name}_canonical_smiles.npy", canonicalized_smiles)
 		np.save(output_dir / f"{dataset_name}_molecule_embeddings.npy", embeddings)
 
-lib_path = Path("/home/bockdaa/data/DTIModels/Top_DTI/model/molformer")
+lib_path = Path("PATH TO MOLFORMER")
 checkpoint_path = lib_path / "data/Pretrained MoLFormer/checkpoints/N-Step-Checkpoint_3_30000.ckpt"
 
 
@@ -153,19 +153,19 @@ molecule_extractor = MoleculeEmbeddingsExtractor(
 	checkpoint_path=checkpoint_path
 )
 
-drug_dataset = Path("/home/bockdaa/drugbank_files/drugbank_smiles_complete.csv")
+drug_dataset = Path("PATH TO DATASET/DATASET_smiles_complete.csv")
 data = pd.read_csv(drug_dataset)
 
-out_dir = Path("/home/bockdaa/drugbank_files") / 'data' / 'drug_embeddings'
+out_dir = Path("PATH TO DATASET") / 'data' / 'drug_embeddings'
 out_dir.mkdir(parents=True, exist_ok=True)
 
-molecule_extractor.process_and_save(data, out_dir, dataset_name='Drugbank')
-base_dir = Path("/home/bockdaa/drugbank_files")
-drug_names = np.load(base_dir / 'data' / 'drug_embeddings' / 'Drugbank_smiles.npy', allow_pickle=True)
-canon_drug_names = np.load(base_dir / 'data' / 'drug_embeddings' / 'Drugbank_canonical_smiles.npy', allow_pickle=True)
-drug_embeds = np.load(base_dir / 'data' / 'drug_embeddings' / 'Drugbank_molecule_embeddings.npy', allow_pickle=True)
+molecule_extractor.process_and_save(data, out_dir, dataset_name='DATASET')
+base_dir = Path("PATH TO DATASET")
+drug_names = np.load(base_dir / 'data' / 'drug_embeddings' / 'DATASET_smiles.npy', allow_pickle=True)
+canon_drug_names = np.load(base_dir / 'data' / 'drug_embeddings' / 'DATASET_canonical_smiles.npy', allow_pickle=True)
+drug_embeds = np.load(base_dir / 'data' / 'drug_embeddings' / 'DATASET_molecule_embeddings.npy', allow_pickle=True)
 
 df = pd.DataFrame({'smiles': drug_names, "can_smiles": canon_drug_names,'drug_llm_embeddings': drug_embeds.tolist()})
 df.head()
-df.to_csv("/home/bockdaa/drugbank_files/data/drug_embeddings/Drugbank_drug_embeddings.csv",index=True)
+df.to_csv("PATH TO DATASET/data/drug_embeddings/DATASET_drug_embeddings.csv",index=True)
 
