@@ -22,7 +22,10 @@ for a in range(1,11):
 
 class Metrictor:
     def __init__(self):
+        # --- START
+        # Added new metrics into reporter: AUPR, PRECK, RECALLK, NDCGK
         self._reporter_ = {"ACC":self.ACC, "AUC":self.AUC, "Precision":self.Precision, "Recall":self.Recall, "F1":self.F1, "LOSS":self.LOSS,"AUPR":self.AUPR,"PRECK":self.PRECK,"RECALLK":self.RECALLK,"NDCGK":self.NDCGK}
+        # --- END
     def __call__(self, report, end='\n'):
         res = {}
         for mtc in report:
@@ -66,6 +69,8 @@ class Metrictor:
         return F1(self.Y_pre, self.Y)
     def LOSS(self):
         return LOSS(self.Y_prob_pre,self.Y)
+    # --- START
+    # Added four additional metrics to the model. AUPR, Precision@K, Recall@K, NDCG@K
     def AUPR(self):
         return AUPR(self.Y_prob_pre,self.Y)
     def PRECK(self):
@@ -74,6 +79,7 @@ class Metrictor:
         return RECALLK(self.Y_prob_pre,self.Y)
     def NDCGK(self):
         return NDCGK(self.Y_prob_pre,self.Y)
+    # --- END
 
 def ACC(Y_pre, Y):
     return (Y_pre==Y).sum() / len(Y)
@@ -96,6 +102,8 @@ def LOSS(Y_prob_pre, Y):
     Y_prob_pre[Y_prob_pre<0.01] += 1e-3
     return -np.mean(Y*np.log(Y_prob_pre) + (1-Y)*np.log(1-Y_prob_pre))
 
+# --- START
+# Defined the logic of the added metrics
 def AUPR(Y_prob_pre, Y):
     return skmetrics.average_precision_score(Y, Y_prob_pre)
 
@@ -127,3 +135,4 @@ def NDCGK(Y_prob_pre, Y):
     for K  in K_list:
         results.append((K,round(skmetrics.ndcg_score(Y.reshape(1,-1),Y_prob_pre.reshape(1,-1),k=K),3)))
     return results
+# ---END
