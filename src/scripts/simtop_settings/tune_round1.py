@@ -51,7 +51,7 @@ def load_dataset(fold):
 		"drug_structural_embeddings": list(drug_embeddings)
 		})
 
-	base_path = Path('/home/bockdaa/drugbank_files/setting3')
+	base_path = Path('/home/bockdaa/drugbank_files/setting2')
 
 	dataset_path = base_path / "round0"
 	train = pd.read_csv(dataset_path / f"Drugbank{fold}.train.csv")

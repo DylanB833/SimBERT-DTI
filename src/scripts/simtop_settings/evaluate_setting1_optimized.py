@@ -51,7 +51,7 @@ def load_dataset(round,fold):
 		"drug_structural_embeddings": list(drug_embeddings)
 		})
 
-	dataset_path = Path(f'/home/bockdaa/drugbank_files/setting3/cross_val_round/round{round}/fold{fold}')
+	dataset_path = Path(f'/home/bockdaa/drugbank_files/setting1/cross_val_round/round{round}/fold{fold}')
 
 	train = pd.read_csv(dataset_path / f"Drugbank.train.csv")
 	valid = pd.read_csv(dataset_path / f"Drugbank.valid.csv")
