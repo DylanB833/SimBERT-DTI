@@ -349,13 +349,13 @@ class DTI_Bridge(BaseClassifier):
         self.useFeatures = useFeatures
         self.maskDTI = maskDTI
 
-        drug_sims = pd.read_csv("/home/bockdaa/drugbank_files/Full_Drug_similarity",sep=' ', header=None)
+        drug_sims = pd.read_csv("PATH TO DRUG SIMILARITY",sep=' ', header=None)
         drug_sims.columns = ['D1','D2','S']
         drug_matrix = drug_sims.pivot(index='D1',columns='D2',values='S')
 
         self.drug_matrix = torch.tensor(drug_matrix.values, dtype=torch.float32, device=self.device)
 
-        target_sims = pd.read_csv("/home/bockdaa/drugbank_files/Target_similarity",sep=' ', header=None)
+        target_sims = pd.read_csv("PATH TO TARGET SIMILARITY",sep=' ', header=None)
         target_sims.columns = ['T1','T2','S']
         target_matrix = target_sims.pivot(index='T1',columns='T2',values='S')
         self.target_matrix = torch.tensor(target_matrix.values, dtype=torch.float32, device=self.device)
