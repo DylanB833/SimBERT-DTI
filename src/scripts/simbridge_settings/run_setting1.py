@@ -4,24 +4,24 @@ from DL_ClassifierModel import *
 from rdkit import RDLogger
 RDLogger.DisableLog('rdApp.*')
 
-matrix_path = "/home/bockdaa/drugbank_files/drugbank_expanded_matrix.csv"
-setting = "/home/bockdaa/drugbank_files/bridgesetting/setting1"
+matrix_path = "PATH TO INTERACTION MATRIX"
+setting = "PATH TO SETTING'S DIRECTORY"
 
 model_name = "S1_BridgeDTI"
 
 rounds = [(1,1),(1,2),(1,3),(1,4),(1,5),(2,1),(2,2),(2,3),(2,4),(2,5),(3,1),(3,2),(3,3),(3,4),(3,5)]
-hyperparams = [(0,0),(1,1)]
+hyperparams = ["LIST OF OPTIONS"] # List of hyperparameter pairs you wish to try. (1,1) is optimal and (0,0) is baseline. 
 
 for r in rounds:
 	round_num = r[0]
 	fold = r[1]
 	round_dir = setting + f"/round{round_num}"
-	test_path = round_dir + "/Drugbank.test.csv"
+	test_path = round_dir + "/DATASETNAME.test.csv"
 	Y_indices = pd.read_csv(test_path)['row_idx'].tolist()
 	fold_dir = round_dir + f"/fold{fold}"
-	train_path = fold_dir + "/Drugbank.train.csv"
+	train_path = fold_dir + "/DATASETNAME.train.csv"
 	X_indices = pd.read_csv(train_path)['row_idx'].tolist()
-	valid_path = fold_dir + "/Drugbank.valid.csv"
+	valid_path = fold_dir + "/DATASETNAME.valid.csv"
 	V_indices = pd.read_csv(valid_path)['row_idx'].tolist()
 
 	for option in hyperparams:
